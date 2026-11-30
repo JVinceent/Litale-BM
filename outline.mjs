@@ -8,7 +8,7 @@
 //   which the prompt calls "image 0".."image 3". Without references it is text-only.
 // Request format: https://developers.cloudflare.com/changelog/post/2026-01-15-flux-2-klein-4b-workers-ai/
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { basename, dirname, resolve } from 'node:path';
+import { basename, dirname, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { RESULTS } from './config.mjs';
 
@@ -83,7 +83,10 @@ async function main(args) {
   const scene = await loadScene(files[0]);
   const request = {
     model: MODEL, prompt: scene.prompt, width: scene.width, height: scene.height, seed: scene.seed ?? null,
-    references: scene.references.map((r, i) => ({ field: `input_image_${i}`, path: r.path, size: `${r.width}x${r.height}` })),
+    // Paths are saved relative to the current folder, so records don't expose local user folders.
+    references: scene.references.map((r, i) => ({
+      field: `input_image_${i}`, path: relative(process.cwd(), r.path).replaceAll('\\', '/'), size: `${r.width}x${r.height}`,
+    })),
   };
   if (dryRun) { console.log(JSON.stringify(request, null, 2)); return; }
 

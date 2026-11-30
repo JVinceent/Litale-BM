@@ -125,3 +125,40 @@ node --env-file=.env illustrate.mjs results/scenes/crush.whisper-large-v3.openai
 
 Images and the prompts used are saved in `results/images/<scenes file name>/`. Running again overwrites them.
 The free plan has a daily limit. Check every picture by eye before a child sees it.
+
+## Reference-based outlines (outline.mjs)
+
+Draws **one** scene with FLUX.2 klein 4B, using approved reference images so characters and style
+can stay consistent. Uses the same two Cloudflare values in `.env`.
+
+1. Pick the reference images (PNG or JPEG, **smaller than 512x512**). Character references:
+   ```
+   outline-inputs/characters/female character/girl_01_<stage>_<view>.png
+   outline-inputs/characters/male character/boy_01_<stage>_<view>.png
+   ```
+   `<stage>`: `infant`, `child`, `teen`, `adult`, `middle_aged`, `elderly`. `<view>`: `face`, `full_body`.
+   All `face` files fit the size limit. Of the `full_body` files, only the two `infant` ones do.
+   An optional style image can go in `outline-inputs/style/`.
+2. Edit `outline-inputs/harana.json`, or copy it for another scene. The order of `references`
+   decides which one the prompt calls `image 0`, `image 1`, ... (maximum 4).
+3. Check the files without sending anything, then generate:
+   ```bash
+   node outline.mjs outline-inputs/harana.json --dry-run
+   node --env-file=.env outline.mjs outline-inputs/harana.json
+   ```
+
+Each run saves a new image and a `.json` record in `results/outlines/<scene file name>/`.
+
+## Cleanup (cleanup.py)
+
+Turns a generated page into pure black lines on white. Needs Python with Pillow
+(`pip install pillow`). Runs on your computer and makes no API calls.
+
+```bash
+python cleanup.py results/outlines/harana/<image>.jpg
+python cleanup.py results/outlines/harana/<image>.jpg --threshold 80
+```
+
+It saves `<image>.clean-t<threshold>.png` beside the original, which is kept. The default
+threshold is 100: pixels darker than that turn black, all others white. Lower it if too much
+turns black; raise it if thin lines break. It cannot fix drawing or scene mistakes.

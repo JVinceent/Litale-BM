@@ -1,0 +1,21 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Create a Litale children's coloring book illustration. Use the woman from image 0 and the man from image 1. Preserve their recognizable facial features, hairstyles and apparent age. Match the line art style of image 0 and image 1, not their pose or framing. The man sits outside a house playing a guitar. The woman watches from inside an open window. A crescent moon indicates nighttime. Exactly two people, with clearly separated bodies and recognizable actions. Rounded 2D children's storybook line art. Smooth bold black outlines, large closed white coloring areas, simple relevant background, one clear narrative action. Pure white interiors and background; no color, gray fill, shading, gradients, text or watermarks. Keep hair interiors unfilled.",
+  "width": 1024,
+  "height": 1024,
+  "seed": 1,
+  "references": [
+    {
+      "field": "input_image_0",
+      "path": "outline-inputs/characters/female character/girl_01_adult_face.png",
+      "size": "374x449"
+    },
+    {
+      "field": "input_image_1",
+      "path": "outline-inputs/characters/male character/boy_01_adult_face.png",
+      "size": "355x427"
+    }
+  ],
+  "ms": 5956,
+  "createdAt": "2026-11-30T06:30:02.968Z"
+}

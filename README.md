@@ -162,3 +162,8 @@ python cleanup.py results/outlines/harana/<image>.jpg --threshold 80
 It saves `<image>.clean-t<threshold>.png` beside the original, which is kept. The default
 threshold is 100: pixels darker than that turn black, all others white. Lower it if too much
 turns black; raise it if thin lines break. It cannot fix drawing or scene mistakes.
+
+## Benchmark (reference-based generation)
+
+Procedure, page log and scoring table: `results/benchmark/sampaguita.md`.
+Scene files: `outline-inputs/benchmark/`.

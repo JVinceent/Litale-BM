@@ -1,0 +1,10 @@
+{
+  "prompt": "A very simple coloring book page for children aged 6 to 9: very thick, even black outlines on pure white paper, large simple closed shapes and plenty of white space. Cute cartoon characters with large rounded heads, short rounded bodies and simple hands, drawn big and close to the viewer. The woman is a young adult with long wavy hair parted to one side and teardrop earrings. The man is a young adult with short tousled hair swept to one side. The woman wears a plain house dress with short sleeves. The man wears a plain short-sleeved button shirt, trousers and simple sandals. The woman watches shyly from inside a wide open window. She is indoors, behind the window sill, only her upper body is visible, and one curtain hangs on each side of her. The man sits outdoors on a stool below and beside the window, playing a guitar for her. A large crescent moon is in the sky and a few big tufts of grass are on the ground. The house wall is plain and blank. The background has nothing else. Exactly two people. In the reference images, image 0 shows the woman and image 1 shows the man. Use them only for faces and hairstyles. Preserve recognizable facial features, hairstyles and apparent age. Do not copy their clothing. Draw the whole page with the same black-and-white line drawing technique as the reference drawings, but not with their pose or framing. Every shape is large and smooth, with pure white inside its thick black outline, including skin, hair, clothes, the wall and the sky. No text or watermarks.",
+  "references": [
+    "../characters/female character/girl_01_adult_face.png",
+    "../characters/male character/boy_01_adult_face.png"
+  ],
+  "width": 768,
+  "height": 1024,
+  "seed": 1
+}

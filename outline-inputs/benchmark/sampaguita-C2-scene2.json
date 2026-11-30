@@ -1,0 +1,10 @@
+{
+  "prompt": "Black ink outlines on blank white paper: an uncolored children's coloring book page. Everything is blank white inside its outlines. The woman is a young adult with long wavy hair parted to one side and teardrop earrings. The man is a young adult with short tousled hair swept to one side. The man wears a simple short-sleeved button shirt, trousers and simple sandals. The woman wears a simple house dress with short sleeves and simple sandals. Outdoors in the morning, in front of a small church. The woman holds a basket of sampaguita necklaces on her arm, and with her other hand she gives one necklace of small flowers to the man, who stands facing her and receives it. Show both people's whole bodies and feet. Exactly two people. In the reference images, image 0 shows the woman and image 1 shows the man. Use them only for faces and hairstyles. Preserve recognizable facial features, hairstyles and apparent age. Do not copy their clothing. Draw the whole page with the same black-and-white line drawing technique as the reference drawings, but not with their pose or framing. Rounded 2D children's storybook line art. Smooth bold black outlines, large closed coloring areas, simple relevant background, one clear narrative action. Monochrome black ink only: skin, hair, clothes, plants, buildings and sky are all pure white inside their black outlines. No text or watermarks.",
+  "references": [
+    "../characters/female character/girl_01_adult_face.png",
+    "../characters/male character/boy_01_adult_face.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "seed": 1
+}

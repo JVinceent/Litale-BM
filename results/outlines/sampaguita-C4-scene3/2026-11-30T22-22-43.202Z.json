@@ -1,0 +1,21 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "A cheerful, very simple coloring book page for young children: extra thick, bold, even black outlines on pure white paper, big chunky rounded shapes and plenty of white space. Playful, friendly cartoon picture-book mood. Cute characters with large rounded heads, big friendly eyes, short soft bodies and simple hands, drawn big and close to the viewer. The woman is a young adult with long wavy hair parted to one side and teardrop earrings. The man is a young adult with short tousled hair swept to one side. The woman wears a plain house dress with short sleeves. The man wears a plain short-sleeved button shirt, trousers and simple sandals. The woman stands inside a wide open window with a soft, shy, happy smile. She is indoors, behind the window sill, only her upper body is visible, and one curtain hangs on each side of her. The man sits outdoors on a stool below and beside the window, happily playing a guitar for her. His guitar is a simple cartoon guitar: a plain white body, one round hole drawn as an outline, a plain neck, three thick strings and three round pegs. In the sky is one thin curved crescent moon shaped like a banana, with three big five-pointed stars. Two big rounded tufts of grass are on the ground. The house wall is plain and blank. The background has nothing else. Exactly two people. In the reference images, image 0 shows the woman and image 1 shows the man. Use them only for faces and hairstyles. Preserve recognizable facial features, hairstyles and apparent age. Do not copy their clothing. Draw the whole page with the same black-and-white line drawing technique as the reference drawings, but not with their pose or framing. Every shape is large and smooth, with pure white inside its thick black outline, including skin, hair, clothes, the guitar, the wall and the sky. No text or watermarks.",
+  "width": 768,
+  "height": 1024,
+  "seed": 1,
+  "references": [
+    {
+      "field": "input_image_0",
+      "path": "outline-inputs/characters/female character/girl_01_adult_face.png",
+      "size": "374x449"
+    },
+    {
+      "field": "input_image_1",
+      "path": "outline-inputs/characters/male character/boy_01_adult_face.png",
+      "size": "355x427"
+    }
+  ],
+  "ms": 162334,
+  "createdAt": "2026-11-30T22:22:43.202Z"
+}

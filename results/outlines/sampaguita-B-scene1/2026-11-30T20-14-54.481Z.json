@@ -1,0 +1,10 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Black ink outlines on blank white paper: an uncolored children's coloring book page. Everything is blank white inside its outlines. The woman is a young adult with long wavy hair parted to one side and teardrop earrings. The woman wears a simple house dress with short sleeves and simple sandals. Outdoors in the morning, the woman stands in front of a small church, holding a basket of sampaguita necklaces made of small white flowers, ready to sell them. Show her whole body and feet. Exactly one person. Rounded 2D children's storybook line art. Smooth bold black outlines, large closed coloring areas, simple relevant background, one clear narrative action. No color, gray fill, shading, gradients, text or watermarks.",
+  "width": 1024,
+  "height": 1024,
+  "seed": 1,
+  "references": [],
+  "ms": 215245,
+  "createdAt": "2026-11-30T20:14:54.481Z"
+}

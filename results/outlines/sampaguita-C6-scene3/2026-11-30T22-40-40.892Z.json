@@ -1,0 +1,21 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Simple children's coloring book page, landscape. Thick black outlines on pure white, large simple shapes, friendly cartoon style. Exactly two people. On the left, a young woman is inside a house, seen only from the waist up in a window. The window sill is a solid straight ledge across her waist, and below the sill there is only blank house wall. She has long wavy side-parted hair, teardrop earrings, a short-sleeved dress and a soft shy smile. One curtain hangs on each side of the window. On the right, a grown young man with adult body proportions, long legs and broad shoulders sits outdoors on a stool, playing a plain acoustic guitar. He has short tousled side-swept hair and wears a short-sleeved button shirt, trousers and sandals. In the top right sky are exactly one crescent moon and exactly three stars. On the ground are two tufts of grass. The rest of the page is blank white. Image 0 is the woman's face and image 1 is the man's face; copy only their faces and hairstyles, drawn in the same black-and-white line art.",
+  "width": 1024,
+  "height": 768,
+  "seed": 1,
+  "references": [
+    {
+      "field": "input_image_0",
+      "path": "outline-inputs/characters/female character/girl_01_adult_face.png",
+      "size": "374x449"
+    },
+    {
+      "field": "input_image_1",
+      "path": "outline-inputs/characters/male character/boy_01_adult_face.png",
+      "size": "355x427"
+    }
+  ],
+  "ms": 34878,
+  "createdAt": "2026-11-30T22:40:40.892Z"
+}

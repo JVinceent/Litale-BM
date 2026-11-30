@@ -1,0 +1,21 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Simple children's coloring book page, landscape. Thick black outlines on pure white, large simple shapes, friendly cartoon style. Exactly two people, an elderly couple standing and facing each other, whole bodies and feet visible. On the left, the elderly woman has her hair in a bun, round glasses, round earrings, gentle wrinkles and a soft happy smile. She wears a house dress with short sleeves and a plain round neckline, and sandals. Her hands are together near her chest, empty. On the right, the elderly man is bald on top with short hair at the sides, thick eyebrows and gentle wrinkles. He wears a short-sleeved button shirt, trousers and sandals. He holds one small bunch of a few large white flowers with both hands and offers it to her. A floor line and one potted plant at each side of the page. The rest of the page is blank white. Every shape is pure white inside its black outline, including clothes, shoes, hair and plants. Image 0 is the woman's face and image 1 is the man's face; copy only their faces and hairstyles, drawn in the same black-and-white line art.",
+  "width": 1024,
+  "height": 768,
+  "seed": 1,
+  "references": [
+    {
+      "field": "input_image_0",
+      "path": "outline-inputs/characters/female character/girl_01_elderly_face.png",
+      "size": "358x456"
+    },
+    {
+      "field": "input_image_1",
+      "path": "outline-inputs/characters/male character/boy_01_elderly_face.png",
+      "size": "350x406"
+    }
+  ],
+  "ms": 16821,
+  "createdAt": "2026-11-30T22:43:46.255Z"
+}

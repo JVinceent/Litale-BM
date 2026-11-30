@@ -1,0 +1,21 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Black ink outlines on blank white paper: an uncolored children's coloring book page. Everything is blank white inside its outlines. The woman is a young adult with long wavy hair parted to one side and teardrop earrings. The man is a young adult with short tousled hair swept to one side. The man wears a simple short-sleeved button shirt, trousers and simple sandals. The woman wears a simple house dress with short sleeves and simple sandals. The woman watches shyly from inside a wide open window. The woman is indoors, behind the window sill. Only her upper body is visible, framed by the window, and the sill and wall hide her below the waist. Inside the window, behind the woman, curtains hang on both sides. The man sits outdoors in the front yard, below and beside the window, on a stool with tufts of grass and a potted plant around it, playing a guitar for the woman. The house front is a flat wall of wooden planks with a roof edge above it. A crescent moon is in the open sky above the roof. Show the man's whole body, feet and stool, with empty space below them. Exactly two people. In the reference images, image 0 shows the woman and image 1 shows the man. Use them only for faces and hairstyles. Preserve recognizable facial features, hairstyles and apparent age. Do not copy their clothing. Draw the whole page with the same black-and-white line drawing technique as the reference drawings, but not with their pose or framing. Rounded 2D children's storybook line art. Smooth bold black outlines, large closed coloring areas, simple relevant background, one clear narrative action. Monochrome black ink only: skin, hair, clothes, plants, buildings and sky are all pure white inside their black outlines. No text or watermarks.",
+  "width": 1024,
+  "height": 1024,
+  "seed": 1,
+  "references": [
+    {
+      "field": "input_image_0",
+      "path": "outline-inputs/characters/female character/girl_01_adult_face.png",
+      "size": "374x449"
+    },
+    {
+      "field": "input_image_1",
+      "path": "outline-inputs/characters/male character/boy_01_adult_face.png",
+      "size": "355x427"
+    }
+  ],
+  "ms": 39767,
+  "createdAt": "2026-11-30T21:22:43.855Z"
+}

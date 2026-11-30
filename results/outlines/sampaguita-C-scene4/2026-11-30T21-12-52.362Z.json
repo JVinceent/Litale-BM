@@ -1,0 +1,21 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Black ink outlines on blank white paper: an uncolored children's coloring book page. Everything is blank white inside its outlines. The woman is elderly, with her hair in a bun, round glasses, round earrings and gentle wrinkles. The man is elderly, bald on top with short hair at the sides, thick eyebrows and gentle wrinkles. The man wears a simple short-sleeved button shirt, trousers and simple sandals. The woman wears a simple house dress with short sleeves and simple sandals. On their anniversary, the man gives a bunch of small white sampaguita flowers to the woman. They stand facing each other and smile. Show both people's whole bodies and feet. Exactly two people. In the reference images, image 0 shows the woman and image 1 shows the man. Use them only for faces and hairstyles. Preserve recognizable facial features, hairstyles and apparent age. Do not copy their clothing. Match their line art style, not their pose or framing. Rounded 2D children's storybook line art. Smooth bold black outlines, large closed coloring areas, simple relevant background, one clear narrative action. No color, gray fill, shading, gradients, text or watermarks.",
+  "width": 1024,
+  "height": 1024,
+  "seed": 1,
+  "references": [
+    {
+      "field": "input_image_0",
+      "path": "outline-inputs/characters/female character/girl_01_elderly_face.png",
+      "size": "358x456"
+    },
+    {
+      "field": "input_image_1",
+      "path": "outline-inputs/characters/male character/boy_01_elderly_face.png",
+      "size": "350x406"
+    }
+  ],
+  "ms": 8219,
+  "createdAt": "2026-11-30T21:12:52.362Z"
+}

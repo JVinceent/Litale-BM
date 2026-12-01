@@ -1,0 +1,21 @@
+{
+  "model": "@cf/black-forest-labs/flux-2-klein-4b",
+  "prompt": "Professional children's coloring book page, landscape. Crisp, clean, smooth black outlines of even medium weight, a little bolder around the characters and finer in the background. Pure white inside every shape, with solid black only in the small eyes. Rounded, friendly cartoon drawing with clear, closed coloring areas. Large characters in the foreground and a tidy layered background drawn in simple outlines. Exactly two people. On the left, a young woman is inside a house, seen only from the waist up in a window. The window sill is a solid straight ledge across her waist, and below the sill there is only plain house wall. She has long wavy side-parted hair, teardrop earrings, a short-sleeved dress with a plain round neckline and a soft shy smile. One curtain hangs on each side of the window. On the right, a grown young man with adult body proportions sits outdoors on a stool, playing a simple acoustic guitar drawn in outline only. He has short tousled side-swept hair and wears a short-sleeved button shirt, trousers and sandals. In the yard are a few rounded bushes, broad-leaf plants, grass tufts and small pebbles. In the sky are one crescent moon and three stars. In the reference images, image 0 is the woman's face and image 1 is the man's face; copy only faces and hairstyles, drawn in the same black-and-white line art. No text or watermarks.",
+  "width": 1024,
+  "height": 768,
+  "seed": 1,
+  "references": [
+    {
+      "field": "input_image_0",
+      "path": "outline-inputs/characters/female character/girl_01_adult_face.png",
+      "size": "374x449"
+    },
+    {
+      "field": "input_image_1",
+      "path": "outline-inputs/characters/male character/boy_01_adult_face.png",
+      "size": "355x427"
+    }
+  ],
+  "ms": 9020,
+  "createdAt": "2026-11-30T23:45:13.338Z"
+}

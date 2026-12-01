@@ -12,6 +12,7 @@ Story: `references/crush.txt`. Model: FLUX.2 klein 4B, 1024x1024, seed 1.
 | C4 | C3 with crescent moon, soft smile, simpler guitar and a more child-friendly mood | 1 of 4 pages generated |
 | C5 | C4 in landscape, 1024x768 (overrides the size above) | 1 of 4 pages generated |
 | C6 | Shorter C5 prompt with exact layout, counts and adult proportions, 1024x768 | 2 of 4 pages generated |
+| C7 | C6 with the owner's target line style: even medium outlines, layered outline background | 1 of 4 pages generated |
 | D | C + fixed style reference | Blocked: no style image in `outline-inputs/style/` |
 
 ## Procedure
@@ -59,6 +60,7 @@ Neurons: write "unavailable" if the response or dashboard does not report it. Ne
 | C5 | 3 | `results/outlines/sampaguita-C5-scene3/2026-11-30T22-31-02.019Z.jpg` | 1 | 51957 | 0 | unavailable | | |
 | C6 | 3 | `results/outlines/sampaguita-C6-scene3/2026-11-30T22-40-40.892Z.jpg` | 1 | 34878 | 0 | unavailable | | |
 | C6 | 4 | `results/outlines/sampaguita-C6-scene4/2026-11-30T22-43-46.255Z.jpg` | 1 | 16821 | 0 | unavailable | | |
+| C7 | 3 | `results/outlines/sampaguita-C7-scene3/2026-11-30T23-45-13.338Z.jpg` | 1 | 9020 | 0 | unavailable | | |
 
 ## Scores (one row per experiment, all four pages together)
 
@@ -75,10 +77,11 @@ Total out of 100 = character×6 + scene×5 + coloring×5 + style×3 + defects×1
 | C4 | | | | | | | |
 | C5 | | | | | | | |
 | C6 | | | | | | | |
+| C7 | | | | | | | |
 
 ## Decision
 
 Is reference-based generation good enough to move to Phase 3? (owner)
 
-- Decision:
-- Date:
+- Decision: Good enough for now; proceed to Phase 3. Image quality still needs work (C6 scenes 1 and 2 not generated, gray fill and wrong details remain). Rubric scores not filled in.
+- Date: 2026-12-01

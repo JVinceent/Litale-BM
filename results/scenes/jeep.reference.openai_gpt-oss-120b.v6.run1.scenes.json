@@ -1,0 +1,189 @@
+{
+  "story": "jeep",
+  "source": "jeep.reference",
+  "model": "openai/gpt-oss-120b",
+  "prompt": "v6",
+  "run": 1,
+  "ms": 10056,
+  "usage": {
+    "queue_time": 0.374427844,
+    "prompt_tokens": 1601,
+    "prompt_time": 0.069145361,
+    "completion_tokens": 4367,
+    "completion_time": 9.087187496,
+    "total_tokens": 5968,
+    "total_time": 9.156332857,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3308
+    }
+  },
+  "sentences": [
+    "Yung lolo mo, si Isko, jeepney driver siya noon sa Calamba, Laguna.",
+    "Ako naman, nag-aaral ng nursing sa Maynila.",
+    "Every Friday, umuuwi ako, tapos sumasakay ako sa jeep niya.",
+    "Pamasahe noon?",
+    "Singkwenta sentimos lang, apo!",
+    "Ay, teka.",
+    "Hindi pala Friday.",
+    "Thursday ‘yon, kasi half-day kami tuwing Biyernes.",
+    "Basta, ganun.",
+    "One day, umulan nang malakas.",
+    "Nabasa ‘yung mga libro ko.",
+    "Hinubad ni Isko ‘yung jacket niya, tapos sabi niya, “Miss, ito muna, baka ka magkasakit.”",
+    "Kinilig talaga ako, pero nagpa-hard-to-get ako, siyempre!",
+    "Nag-text-an kami?",
+    "Wala pang cellphone noon!",
+    "Sulat-sulat lang.",
+    "Mga apatnapu’t dalawang sulat ‘yon, nakatago pa sa baul.",
+    "Noong nineteen seventy-two, nag-propose siya sa harap ng jeep, may hawak na isang dosenang rosas.",
+    "Sabi ko, “Oo naman, ikaw pa!”"
+  ],
+  "checks": [
+    {
+      "name": "valid JSON",
+      "pass": true
+    },
+    {
+      "name": "exactly 4 scenes",
+      "pass": true
+    },
+    {
+      "name": "positions 1-4 in order",
+      "pass": true
+    },
+    {
+      "name": "every sentence used exactly once",
+      "pass": true
+    },
+    {
+      "name": "character ids are char_NNN and unique",
+      "pass": true
+    },
+    {
+      "name": "scene characters are listed once each",
+      "pass": true
+    },
+    {
+      "name": "actions mention only people in the scene",
+      "pass": true
+    },
+    {
+      "name": "life stages are valid",
+      "pass": true
+    }
+  ],
+  "output": {
+    "title": "Grandparent's Story",
+    "characters": [
+      {
+        "id": "char_001",
+        "role": "grandparent",
+        "name": null,
+        "clothing": null
+      },
+      {
+        "id": "char_002",
+        "role": "grandfather",
+        "name": "Isko",
+        "clothing": null
+      }
+    ],
+    "scenes": [
+      {
+        "position": 1,
+        "sentence_start": 1,
+        "sentence_end": 2,
+        "text": "Yung lolo mo, si Isko, jeepney driver siya noon sa Calamba, Laguna. Ako naman, nag-aaral ng nursing sa Maynila.",
+        "visual": "Isko, an elderly man with gray hair, sits behind the steering wheel of a bright, colorful jeepney decorated with floral patterns, driving down a street in Calamba, Laguna.",
+        "characters": [
+          {
+            "character_id": "char_002",
+            "life_stage": "elderly",
+            "action": "drives a colorful jeepney through a street in Calamba, Laguna"
+          }
+        ],
+        "setting": "street in Calamba, Laguna",
+        "time": null,
+        "objects": [
+          "colorful jeepney with floral patterns"
+        ]
+      },
+      {
+        "position": 2,
+        "sentence_start": 3,
+        "sentence_end": 9,
+        "text": "Every Friday, umuuwi ako, tapos sumasakay ako sa jeep niya. Pamasahe noon? Singkwenta sentimos lang, apo! Hindi pala Friday. Thursday ‘yon, kasi half-day kami tuwing Biyernes. Basta, ganun.",
+        "visual": "The adult grandparent boards the jeepney driven by Isko on a Thursday, pays fifty centavos to him, and takes a seat inside the vehicle.",
+        "characters": [
+          {
+            "character_id": "char_001",
+            "life_stage": "adult",
+            "action": "boards the jeepney and pays 50 centavos to char_002"
+          },
+          {
+            "character_id": "char_002",
+            "life_stage": "elderly",
+            "action": "drives the jeepney while receiving the fare from char_001"
+          }
+        ],
+        "setting": "inside the jeepney",
+        "time": null,
+        "objects": [
+          "jeepney interior",
+          "50 centavo coin"
+        ]
+      },
+      {
+        "position": 3,
+        "sentence_start": 10,
+        "sentence_end": 13,
+        "text": "One day, umulan nang malakas. Nabasa ‘yung mga libro ko. Hinubad ni Isko ‘yung jacket niya, tapos sabi niya, “Miss, ito muna, baka ka magkasakit.” Kinilig talaga ako, pero nagpa-hard-to-get ako, siyempre!",
+        "visual": "During a heavy rain, Isko removes his jacket and hands it to the adult grandparent, who receives it while their books are soaked.",
+        "characters": [
+          {
+            "character_id": "char_002",
+            "life_stage": "elderly",
+            "action": "takes off his jacket and hands it to char_001"
+          },
+          {
+            "character_id": "char_001",
+            "life_stage": "adult",
+            "action": "receives the jacket from char_002"
+          }
+        ],
+        "setting": "outside the jeepney during heavy rain",
+        "time": null,
+        "objects": [
+          "wet books",
+          "jacket"
+        ]
+      },
+      {
+        "position": 4,
+        "sentence_start": 14,
+        "sentence_end": 19,
+        "text": "Nag-text-an kami? Wala pang cellphone noon! Sulat-sulat lang. Mga apatnapu’t dalawang sulat ‘yon, nakatago pa sa baul. Noong nineteen seventy-two, nag-propose siya sa harap ng jeep, may hawak na isang dosenang rosas. Sabi ko, “Oo naman, ikaw pa!”",
+        "visual": "In 1972, Isko stands in front of the jeep holding a dozen roses and proposes to the adult grandparent, who smiles and says yes.",
+        "characters": [
+          {
+            "character_id": "char_002",
+            "life_stage": "elderly",
+            "action": "holds a dozen roses and proposes to char_001 in front of the jeep"
+          },
+          {
+            "character_id": "char_001",
+            "life_stage": "adult",
+            "action": "accepts the proposal from char_002"
+          }
+        ],
+        "setting": "in front of the jeep",
+        "time": null,
+        "objects": [
+          "jeep",
+          "dozen roses"
+        ]
+      }
+    ]
+  },
+  "raw": "{\n  \"title\": \"Grandparent's Story\",\n  \"characters\": [\n    {\n      \"id\": \"char_001\",\n      \"role\": \"grandparent\",\n      \"name\": null,\n      \"clothing\": null\n    },\n    {\n      \"id\": \"char_002\",\n      \"role\": \"grandfather\",\n      \"name\": \"Isko\",\n      \"clothing\": null\n    }\n  ],\n  \"scenes\": [\n    {\n      \"position\": 1,\n      \"sentence_start\": 1,\n      \"sentence_end\": 2,\n      \"text\": \"Yung lolo mo, si Isko, jeepney driver siya noon sa Calamba, Laguna. Ako naman, nag-aaral ng nursing sa Maynila.\",\n      \"visual\": \"Isko, an elderly man with gray hair, sits behind the steering wheel of a bright, colorful jeepney decorated with floral patterns, driving down a street in Calamba, Laguna.\",\n      \"characters\": [\n        {\n          \"character_id\": \"char_002\",\n          \"life_stage\": \"elderly\",\n          \"action\": \"drives a colorful jeepney through a street in Calamba, Laguna\"\n        }\n      ],\n      \"setting\": \"street in Calamba, Laguna\",\n      \"time\": null,\n      \"objects\": [\n        \"colorful jeepney with floral patterns\"\n      ]\n    },\n    {\n      \"position\": 2,\n      \"sentence_start\": 3,\n      \"sentence_end\": 9,\n      \"text\": \"Every Friday, umuuwi ako, tapos sumasakay ako sa jeep niya. Pamasahe noon? Singkwenta sentimos lang, apo! Hindi pala Friday. Thursday ‘yon, kasi half-day kami tuwing Biyernes. Basta, ganun.\",\n      \"visual\": \"The adult grandparent boards the jeepney driven by Isko on a Thursday, pays fifty centavos to him, and takes a seat inside the vehicle.\",\n      \"characters\": [\n        {\n          \"character_id\": \"char_001\",\n          \"life_stage\": \"adult\",\n          \"action\": \"boards the jeepney and pays 50 centavos to char_002\"\n        },\n        {\n          \"character_id\": \"char_002\",\n          \"life_stage\": \"elderly\",\n          \"action\": \"drives the jeepney while receiving the fare from char_001\"\n        }\n      ],\n      \"setting\": \"inside the jeepney\",\n      \"time\": null,\n      \"objects\": [\n        \"jeepney interior\",\n        \"50 centavo coin\"\n      ]\n    },\n    {\n      \"position\": 3,\n      \"sentence_start\": 10,\n      \"sentence_end\": 13,\n      \"text\": \"One day, umulan nang malakas. Nabasa ‘yung mga libro ko. Hinubad ni Isko ‘yung jacket niya, tapos sabi niya, “Miss, ito muna, baka ka magkasakit.” Kinilig talaga ako, pero nagpa-hard-to-get ako, siyempre!\",\n      \"visual\": \"During a heavy rain, Isko removes his jacket and hands it to the adult grandparent, who receives it while their books are soaked.\",\n      \"characters\": [\n        {\n          \"character_id\": \"char_002\",\n          \"life_stage\": \"elderly\",\n          \"action\": \"takes off his jacket and hands it to char_001\"\n        },\n        {\n          \"character_id\": \"char_001\",\n          \"life_stage\": \"adult\",\n          \"action\": \"receives the jacket from char_002\"\n        }\n      ],\n      \"setting\": \"outside the jeepney during heavy rain\",\n      \"time\": null,\n      \"objects\": [\n        \"wet books\",\n        \"jacket\"\n      ]\n    },\n    {\n      \"position\": 4,\n      \"sentence_start\": 14,\n      \"sentence_end\": 19,\n      \"text\": \"Nag-text-an kami? Wala pang cellphone noon! Sulat-sulat lang. Mga apatnapu’t dalawang sulat ‘yon, nakatago pa sa baul. Noong nineteen seventy-two, nag-propose siya sa harap ng jeep, may hawak na isang dosenang rosas. Sabi ko, “Oo naman, ikaw pa!”\",\n      \"visual\": \"In 1972, Isko stands in front of the jeep holding a dozen roses and proposes to the adult grandparent, who smiles and says yes.\",\n      \"characters\": [\n        {\n          \"character_id\": \"char_002\",\n          \"life_stage\": \"elderly\",\n          \"action\": \"holds a dozen roses and proposes to char_001 in front of the jeep\"\n        },\n        {\n          \"character_id\": \"char_001\",\n          \"life_stage\": \"adult\",\n          \"action\": \"accepts the proposal from char_002\"\n        }\n      ],\n      \"setting\": \"in front of the jeep\",\n      \"time\": null,\n      \"objects\": [\n        \"jeep\",\n        \"dozen roses\"\n      ]\n    }\n  ]\n}"
+}

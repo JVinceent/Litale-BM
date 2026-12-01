@@ -1,0 +1,188 @@
+{
+  "story": "crush",
+  "source": "crush.reference",
+  "model": "openai/gpt-oss-120b",
+  "prompt": "v6",
+  "run": 1,
+  "ms": 7390,
+  "usage": {
+    "queue_time": 0.055692494,
+    "prompt_tokens": 1550,
+    "prompt_time": 0.062638512,
+    "completion_tokens": 3054,
+    "completion_time": 6.894926716,
+    "total_tokens": 4604,
+    "total_time": 6.957565228,
+    "prompt_tokens_details": {
+      "cached_tokens": 512
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2325
+    }
+  },
+  "sentences": [
+    "Noong bata pa ako, nakatira kami sa Lipa, Batangas.",
+    "Every Sunday, nagtitinda ako ng sampaguita sa harap ng simbahan.",
+    "Isang umaga, may binatang lumapit sa akin.",
+    "His name was Ben.",
+    "Bumili siya ng isang kwintas ng sampaguita.",
+    "Tapos bumalik siya the next Sunday.",
+    "At the next Sunday ulit.",
+    "Sabi ko sa sarili ko, “Ang dami naman niyang sampaguita!”",
+    "Isang gabi, dumating si Ben sa bahay namin.",
+    "May dala siyang gitara.",
+    "Kinantahan niya ako ng harana sa ilalim ng bintana.",
+    "Nahiya ako, pero I was so happy.",
+    "After two years, ikinasal kami sa parehong simbahan.",
+    "Hanggang ngayon, every anniversary, binibigyan pa rin ako ni Lolo Ben ng sampaguita.",
+    "And that, apo, is how I fell in love."
+  ],
+  "checks": [
+    {
+      "name": "valid JSON",
+      "pass": true
+    },
+    {
+      "name": "exactly 4 scenes",
+      "pass": true
+    },
+    {
+      "name": "positions 1-4 in order",
+      "pass": true
+    },
+    {
+      "name": "every sentence used exactly once",
+      "pass": true
+    },
+    {
+      "name": "character ids are char_NNN and unique",
+      "pass": true
+    },
+    {
+      "name": "scene characters are listed once each",
+      "pass": true
+    },
+    {
+      "name": "actions mention only people in the scene",
+      "pass": true
+    },
+    {
+      "name": "life stages are valid",
+      "pass": true
+    }
+  ],
+  "output": {
+    "title": "Love Story of a Grandparent",
+    "characters": [
+      {
+        "id": "char_001",
+        "role": "grandparent",
+        "name": null,
+        "clothing": null
+      },
+      {
+        "id": "char_002",
+        "role": "Ben",
+        "name": "Ben",
+        "clothing": null
+      }
+    ],
+    "scenes": [
+      {
+        "position": 1,
+        "sentence_start": 1,
+        "sentence_end": 2,
+        "text": "Noong bata pa ako, nakatira kami sa Lipa, Batangas. Every Sunday, nagtitinda ako ng sampaguita sa harap ng simbahan.",
+        "visual": "A child version of the storyteller stands in front of a small stone church in Lipa, holding a basket filled with white sampaguita flowers.",
+        "characters": [
+          {
+            "character_id": "char_001",
+            "life_stage": "child",
+            "action": "stands in front of the church holding a basket of sampaguita"
+          }
+        ],
+        "setting": "front of the church in Lipa, Batangas",
+        "time": null,
+        "objects": [
+          "basket of white sampaguita flowers",
+          "stone church façade"
+        ]
+      },
+      {
+        "position": 2,
+        "sentence_start": 3,
+        "sentence_end": 8,
+        "text": "Isang umaga, may binatang lumapit sa akin. His name was Ben. Bumili siya ng isang kwintas ng sampaguita. Tapos bumalik siya the next Sunday. At the next Sunday ulit. Sabi ko sa sarili ko, “Ang dami naman niyang sampaguita!”",
+        "visual": "A teenage Ben hands a freshly made sampaguita necklace to the storyteller in front of the church on a bright Sunday morning.",
+        "characters": [
+          {
+            "character_id": "char_001",
+            "life_stage": "teen",
+            "action": "receives a sampaguita necklace from char_002"
+          },
+          {
+            "character_id": "char_002",
+            "life_stage": "teen",
+            "action": "gives a sampaguita necklace to char_001"
+          }
+        ],
+        "setting": "front of the church",
+        "time": "morning",
+        "objects": [
+          "sampaguita necklace",
+          "church steps"
+        ]
+      },
+      {
+        "position": 3,
+        "sentence_start": 9,
+        "sentence_end": 12,
+        "text": "Isang gabi, dumating si Ben sa bahay namin. May dala siyang gitara. Kinantahan niya ako ng harana sa ilalim ng bintana. Nahiya ako, pero I was so happy.",
+        "visual": "Ben, now an adult, stands outside the storyteller’s house at night, playing a guitar and singing a serenade under the window while the storyteller watches from inside.",
+        "characters": [
+          {
+            "character_id": "char_001",
+            "life_stage": "adult",
+            "action": "watches from inside the house"
+          },
+          {
+            "character_id": "char_002",
+            "life_stage": "adult",
+            "action": "sings a serenade under the window to char_001"
+          }
+        ],
+        "setting": "outside the storyteller's house",
+        "time": "night",
+        "objects": [
+          "guitar",
+          "window"
+        ]
+      },
+      {
+        "position": 4,
+        "sentence_start": 13,
+        "sentence_end": 15,
+        "text": "After two years, ikinasal kami sa parehong simbahan. Hanggang ngayon, every anniversary, binibigyan pa rin ako ni Lolo Ben ng sampaguita. And that, apo, is how I fell in love.",
+        "visual": "The storyteller and Ben, now middle‑aged, stand together inside the same church, smiling after their wedding ceremony.",
+        "characters": [
+          {
+            "character_id": "char_001",
+            "life_stage": "middle_aged",
+            "action": "stands together with char_002 in the church"
+          },
+          {
+            "character_id": "char_002",
+            "life_stage": "middle_aged",
+            "action": "stands together with char_001 in the church"
+          }
+        ],
+        "setting": "the church where they were married",
+        "time": null,
+        "objects": [
+          "church interior"
+        ]
+      }
+    ]
+  },
+  "raw": "{\"title\":\"Love Story of a Grandparent\",\"characters\":[{\"id\":\"char_001\",\"role\":\"grandparent\",\"name\":null,\"clothing\":null},{\"id\":\"char_002\",\"role\":\"Ben\",\"name\":\"Ben\",\"clothing\":null}],\"scenes\":[{\"position\":1,\"sentence_start\":1,\"sentence_end\":2,\"text\":\"Noong bata pa ako, nakatira kami sa Lipa, Batangas. Every Sunday, nagtitinda ako ng sampaguita sa harap ng simbahan.\",\"visual\":\"A child version of the storyteller stands in front of a small stone church in Lipa, holding a basket filled with white sampaguita flowers.\",\"characters\":[{\"character_id\":\"char_001\",\"life_stage\":\"child\",\"action\":\"stands in front of the church holding a basket of sampaguita\"}],\"setting\":\"front of the church in Lipa, Batangas\",\"time\":null,\"objects\":[\"basket of white sampaguita flowers\",\"stone church façade\"]},{\"position\":2,\"sentence_start\":3,\"sentence_end\":8,\"text\":\"Isang umaga, may binatang lumapit sa akin. His name was Ben. Bumili siya ng isang kwintas ng sampaguita. Tapos bumalik siya the next Sunday. At the next Sunday ulit. Sabi ko sa sarili ko, “Ang dami naman niyang sampaguita!”\",\"visual\":\"A teenage Ben hands a freshly made sampaguita necklace to the storyteller in front of the church on a bright Sunday morning.\",\"characters\":[{\"character_id\":\"char_001\",\"life_stage\":\"teen\",\"action\":\"receives a sampaguita necklace from char_002\"},{\"character_id\":\"char_002\",\"life_stage\":\"teen\",\"action\":\"gives a sampaguita necklace to char_001\"}],\"setting\":\"front of the church\",\"time\":\"morning\",\"objects\":[\"sampaguita necklace\",\"church steps\"]},{\"position\":3,\"sentence_start\":9,\"sentence_end\":12,\"text\":\"Isang gabi, dumating si Ben sa bahay namin. May dala siyang gitara. Kinantahan niya ako ng harana sa ilalim ng bintana. Nahiya ako, pero I was so happy.\",\"visual\":\"Ben, now an adult, stands outside the storyteller’s house at night, playing a guitar and singing a serenade under the window while the storyteller watches from inside.\",\"characters\":[{\"character_id\":\"char_001\",\"life_stage\":\"adult\",\"action\":\"watches from inside the house\"},{\"character_id\":\"char_002\",\"life_stage\":\"adult\",\"action\":\"sings a serenade under the window to char_001\"}],\"setting\":\"outside the storyteller's house\",\"time\":\"night\",\"objects\":[\"guitar\",\"window\"]},{\"position\":4,\"sentence_start\":13,\"sentence_end\":15,\"text\":\"After two years, ikinasal kami sa parehong simbahan. Hanggang ngayon, every anniversary, binibigyan pa rin ako ni Lolo Ben ng sampaguita. And that, apo, is how I fell in love.\",\"visual\":\"The storyteller and Ben, now middle‑aged, stand together inside the same church, smiling after their wedding ceremony.\",\"characters\":[{\"character_id\":\"char_001\",\"life_stage\":\"middle_aged\",\"action\":\"stands together with char_002 in the church\"},{\"character_id\":\"char_002\",\"life_stage\":\"middle_aged\",\"action\":\"stands together with char_001 in the church\"}],\"setting\":\"the church where they were married\",\"time\":null,\"objects\":[\"church interior\"]}]}"
+}

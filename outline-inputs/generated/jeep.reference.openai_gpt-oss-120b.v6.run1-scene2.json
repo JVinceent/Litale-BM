@@ -1,0 +1,10 @@
+{
+  "prompt": "Simple children's coloring book page, landscape. Thick black outlines on pure white, large simple shapes, friendly cartoon style. Exactly 2 people. The young woman has long wavy side-parted hair and teardrop earrings. The young woman wears a simple house dress with short sleeves, a plain round neckline, and sandals. The young woman boards the jeepney and pays 50 centavos to the young man. The young man has short tousled side-swept hair. The young man wears a short-sleeved button shirt, trousers and sandals. The young man drives the jeepney while receiving the fare from the young woman. Setting: inside the jeepney. Include: jeepney interior; 50 centavo coin. Simple background, the rest of the page blank white. Every shape is pure white inside its black outline. No text or watermarks. In the reference images, image 0 is the young woman's face and image 1 is the young man's face; copy only faces and hairstyles, drawn in the same black-and-white line art.",
+  "references": [
+    "../characters/female character/girl_01_adult_face.png",
+    "../characters/male character/boy_01_adult_face.png"
+  ],
+  "width": 1024,
+  "height": 768,
+  "seed": 1
+}

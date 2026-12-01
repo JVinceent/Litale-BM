@@ -167,6 +167,28 @@ It saves `<image>.clean-t<threshold>.png` beside the original, which is kept. Th
 threshold is 100: pixels darker than that turn black, all others white. Lower it if too much
 turns black; raise it if thin lines break. It cannot fix drawing or scene mistakes.
 
+## Whole pipeline (pipeline.mjs)
+
+Two commands, with a person checking the scenes in between:
+
+```bash
+# 1. Recording -> transcript -> 4 scenes, then stops
+node --env-file=.env pipeline.mjs story audio/jeep.m4a
+# 2. Correct results/reviewed/<name>.scenes.json, then draw the 4 pages
+node --env-file=.env pipeline.mjs pages results/reviewed/<name>.scenes.json char_001=female:adult char_002=male:adult
+```
+
+Step 1 reuses an existing transcript for the same story name and never overwrites a review
+file. Step 2 skips pages already drawn from the same prompt, so rerunning it retries only
+failed or changed pages. `--dry-run` on step 2 builds the files and sends nothing.
+
+To redraw a rejected page, add `--redo 1` (or `--redo 1,3`) to the step 2 command. It uses a
+new seed, keeps the earlier images, and costs one image call per page.
+
+Step 2 also saves an outline-only copy of each page (`<image>.clean-t100-h13.png`) with
+`cleanup.py --hollow`, which needs Python with Pillow. Light gray details, such as faint rain,
+can disappear in that copy; the original image is kept.
+
 ## From story to outline scene files
 
 Scene prompts `v5` and `v6` (stricter about story facts) return the v4 fields plus the people in the story and, per scene, who is

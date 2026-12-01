@@ -8,7 +8,7 @@
 import { existsSync } from 'node:fs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { basename } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LIFE_STAGES, UNKNOWN_STAGE, characterChecks } from './story.mjs';
 
 const INPUTS = fileURLToPath(new URL('./outline-inputs', import.meta.url));
@@ -95,7 +95,8 @@ function buildScene(scene, people, mapping) {
   return { prompt, references: cast.map(c => `../${c.reference}`), width: 1024, height: 768, seed: 1 };
 }
 
-async function main([file, ...mappingArgs]) {
+// Returns the scene file paths. "replace" rebuilds files that already exist.
+export async function buildSceneFiles(file, mappingArgs, { replace = false } = {}) {
   if (!file) throw new Error('Usage: node build-scenes.mjs <file.scenes.json> [<scene>:]<id>=<female|male>:<life stage>...');
   const run = JSON.parse(await readFile(file, 'utf8'));
   const output = run.output;
@@ -112,11 +113,18 @@ async function main([file, ...mappingArgs]) {
   const scenes = output.scenes.map(s => buildScene(s, people, mapping));
   const dir = `${INPUTS}/generated`, name = basename(file, '.scenes.json');
   await mkdir(dir, { recursive: true });
+  const paths = [];
   for (const [i, scene] of scenes.entries()) {
     const target = `${name}-${STYLE_ID}-scene${i + 1}.json`;
-    await writeFile(`${dir}/${target}`, JSON.stringify(scene, null, 2) + '\n', { flag: 'wx' });
+    await writeFile(`${dir}/${target}`, JSON.stringify(scene, null, 2) + '\n', { flag: replace ? 'w' : 'wx' });
     console.log(`saved outline-inputs/generated/${target}`);
+    paths.push(`${dir}/${target}`);
   }
+  return paths;
 }
 
-main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
+// Command-line use (skipped when another script imports this file).
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [file, ...mappingArgs] = process.argv.slice(2);
+  buildSceneFiles(file, mappingArgs).catch(error => { console.error(error.message); process.exitCode = 1; });
+}

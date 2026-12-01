@@ -1,7 +1,9 @@
-// Draw ONE coloring page with FLUX.2 klein 4B on Cloudflare Workers AI, with optional reference images.
-// Usage: node --env-file=.env outline.mjs <scene.json> [--dry-run]
+// Draw ONE coloring page with a FLUX.2 model on Cloudflare Workers AI, with optional reference images.
+// Usage: node --env-file=.env outline.mjs <scene.json> [--model <id>] [--dry-run]
+//   --model compares another model, e.g. @cf/black-forest-labs/flux-2-klein-9b (default: klein 4B).
 //   --dry-run checks the scene file and reference images and shows the request. Nothing is sent.
 // Saves results/outlines/<scene name>/<time>.<jpg|png> and a .json record. Nothing is overwritten.
+// With --model, the folder is <scene name>--<model name>.
 //
 // scene.json: { "prompt": "...", "references": ["characters/woman.png", ...], "width": 1024, "height": 1024, "seed": 1 }
 //   references (optional) are relative to the scene file. Their order sets input_image_0..3,
@@ -56,7 +58,7 @@ export async function loadScene(file) {
 }
 
 // One API call. Returns the image bytes.
-export async function generateOutline({ prompt, references = [], width, height, seed }, { account, token }) {
+export async function generateOutline({ prompt, references = [], width, height, seed }, { account, token, model = MODEL }) {
   const form = new FormData();
   form.append('prompt', prompt);
   form.append('width', String(width));
@@ -64,7 +66,7 @@ export async function generateOutline({ prompt, references = [], width, height, 
   if (seed !== undefined) form.append('seed', String(seed));
   references.forEach((r, i) => form.append(`input_image_${i}`, new Blob([r.data], { type: r.type }), basename(r.path)));
 
-  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${MODEL}`, {
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${model}`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}` }, // fetch sets the multipart Content-Type itself
     body: form,
@@ -78,11 +80,14 @@ export async function generateOutline({ prompt, references = [], width, height, 
 async function main(args) {
   const dryRun = args.includes('--dry-run');
   const files = args.filter(a => a !== '--dry-run');
-  if (files.length !== 1) throw new Error('Usage: node --env-file=.env outline.mjs <scene.json> [--dry-run]');
+  const flag = files.indexOf('--model');
+  const model = flag >= 0 ? files.splice(flag, 2)[1] : MODEL;
+  if (files.length !== 1 || !model?.startsWith('@cf/'))
+    throw new Error('Usage: node --env-file=.env outline.mjs <scene.json> [--model @cf/...] [--dry-run]');
 
   const scene = await loadScene(files[0]);
   const request = {
-    model: MODEL, prompt: scene.prompt, width: scene.width, height: scene.height, seed: scene.seed ?? null,
+    model, prompt: scene.prompt, width: scene.width, height: scene.height, seed: scene.seed ?? null,
     // Paths are saved relative to the current folder, so records don't expose local user folders.
     references: scene.references.map((r, i) => ({
       field: `input_image_${i}`, path: relative(process.cwd(), r.path).replaceAll('\\', '/'), size: `${r.width}x${r.height}`,
@@ -95,10 +100,11 @@ async function main(args) {
     throw new Error('CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN is missing. Put them in .env and use --env-file=.env');
 
   const started = Date.now();
-  const image = await generateOutline(scene, { account, token });
+  const image = await generateOutline(scene, { account, token, model });
   const ms = Date.now() - started;
 
-  const dir = `${RESULTS}/outlines/${basename(files[0], '.json')}`;
+  const suffix = model === MODEL ? '' : `--${model.split('/').pop()}`;
+  const dir = `${RESULTS}/outlines/${basename(files[0], '.json')}${suffix}`;
   await mkdir(dir, { recursive: true });
   const createdAt = new Date().toISOString();
   const out = `${dir}/${createdAt.replaceAll(':', '-')}`;

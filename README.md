@@ -55,7 +55,7 @@ What each script saves in `results/`:
 | compare.mjs | `report/<story>.scenes.md` (scene quality per transcript · scene model · prompt) |
 
 `transcribe.mjs --prompt` gives Whisper spelling hints for names and places (224 tokens max).
-`scenes.mjs --prompt v1|v2|v3|v4` picks a scene prompt (all are in `scenes.mjs`; add `v5` there to try a new one).
+`scenes.mjs --prompt v1|v2|v3|v4|v5|v6` picks a scene prompt (all are in `scenes.mjs`; add `v7` there to try a new one).
 v3 keeps the storyteller's own words, for reading along with the recording.
 v4 is v3 with a stricter no-translation rule, self-corrections kept, and drawing descriptions for the image model.
 `--runs N` runs the same input N times so you can see whether the model gives consistent results.
@@ -149,6 +149,10 @@ can stay consistent. Uses the same two Cloudflare values in `.env`.
 
 Each run saves a new image and a `.json` record in `results/outlines/<scene file name>/`.
 
+To compare another model on the same scene file, add `--model`
+(`@cf/black-forest-labs/flux-2-klein-9b` costs many times more Neurons than the default). Those
+results go to `results/outlines/<scene file name>--<model name>/`.
+
 ## Cleanup (cleanup.py)
 
 Turns a generated page into pure black lines on white. Needs Python with Pillow
@@ -162,6 +166,25 @@ python cleanup.py results/outlines/harana/<image>.jpg --threshold 80
 It saves `<image>.clean-t<threshold>.png` beside the original, which is kept. The default
 threshold is 100: pixels darker than that turn black, all others white. Lower it if too much
 turns black; raise it if thin lines break. It cannot fix drawing or scene mistakes.
+
+## From story to outline scene files
+
+Scene prompts `v5` and `v6` (stricter about story facts) return the v4 fields plus the people in the story and, per scene, who is
+visible, what each does, the setting, time and objects. `build-scenes.mjs` turns that into four
+files for `outline.mjs`, without any API call.
+
+```bash
+node --env-file=.env scenes.mjs references/crush.txt --model openai/gpt-oss-120b --prompt v6
+node build-scenes.mjs results/scenes/crush.reference.openai_gpt-oss-120b.v6.run1.scenes.json char_001=female:adult char_002=male:adult
+node --env-file=.env outline.mjs outline-inputs/generated/crush.reference.openai_gpt-oss-120b.v6.run1-c7-scene1.json
+```
+
+Check the character ids in the result before mapping them; if some are unmapped, the script
+lists them. The mapping is temporary until saved family characters exist.
+
+Ages always come from your mapping, because the model's ages have been wrong. To use another
+age in one scene, add the scene number, e.g. `4:char_001=female:elderly`. The script lists
+where the model suggested a different age.
 
 ## Benchmark (reference-based generation)
 
